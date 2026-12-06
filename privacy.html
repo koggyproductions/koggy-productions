@@ -112,14 +112,14 @@
     <a href="/" class="back-btn">← Back to Home</a>
     
     <h1>Privacy Policy</h1>
-    <p class="updated">Koggy Productions LLP • Effective Date: November 2026</p>
+    <p class="updated">Koggy Productions LLP • Effective Date: December 2026</p>
 
     <h2>1. Overview</h2>
     <p>
-      Koggy Productions LLP ("we", "us", "our") is an independent game studio operating <strong>koggyproductions.org</strong>. 
+      Koggy Productions LLP ("we", "us", "our") is an independent game studio operating <strong>koggyproductions.org</strong> and publishing mobile games (including <strong>Stack Up Party</strong>).
     </p>
     <p>
-      We believe in player privacy and clean game experiences. We do not collect personal information from anyone who plays our games or visits our website.
+      We believe in player privacy and clean game experiences. We do not require accounts and we do not collect personally identifiable information (such as your name, email address, or phone number) when you play our games or visit our website. We use only anonymized gameplay analytics and privacy-preserving install attribution to improve our games and measure our own app campaigns.
     </p>
 
     <h2>2. Child Safety & Audience (Ages 13 and Above)</h2>
@@ -128,8 +128,8 @@
     </p>
     <ul>
       <li><strong>Zero Personal Data Collection:</strong> We do not collect names, emails, addresses, photos, or personal details from any player, including children under 13.</li>
-      <li><strong>Child-Safe Advertising:</strong> In games that include ads, all advertisements shown to players under 13 are strictly non-personalized (contextual only). No behavioral tracking, profiling, or targeted ad history is used.</li>
-      <li><strong>Peace of Mind for Parents:</strong> Because we do not collect or store any personal information on our servers, there is no personal player data stored in our systems.</li>
+      <li><strong>No Cross-App Tracking on iOS:</strong> On iOS, we do not collect Apple's Advertising Identifier (IDFA) or track players across other companies' apps or websites. On Android versions that display ads, advertisements shown to players under 13 are strictly non-personalized (contextual only).</li>
+      <li><strong>Peace of Mind for Parents:</strong> Because we do not collect or store personal information on our servers, there is no personal player profile stored in our systems.</li>
     </ul>
 
     <h2>3. Information We Never Collect</h2>
@@ -139,31 +139,52 @@
     <ul>
       <li>Real names, phone numbers, or email addresses</li>
       <li>Passwords or account logins</li>
+      <li>Apple's Advertising Identifier (IDFA) or cross-app tracking data on iOS</li>
       <li>Precise GPS location data</li>
       <li>Payment card or banking details</li>
       <li>Microphone, camera, or personal device files</li>
     </ul>
 
-    <h2>4. Advertising in Free Games (Google AdMob)</h2>
+    <h2>4. Anonymized Gameplay Analytics (Google Firebase Analytics)</h2>
     <p>
-      To keep our free games accessible without paywalls, we display ads powered by Google AdMob.
+      To understand which levels and themes players enjoy and to fix gameplay balance issues, our games use <strong>Google Firebase Analytics</strong> configured in a strict privacy-first, anonymized mode.
     </p>
     <ul>
-      <li><strong>How It Works:</strong> Google AdMob may process anonymous technical device signals (such as device model, screen size, and general country location) solely to serve and display advertisements properly on your screen.</li>
+      <li><strong>What Is Collected:</strong> Anonymous gameplay interaction events (such as levels started or completed, themes played, active play duration, and app sessions), coarse region/country derived from IP address, and an anonymous app-instance/device identifier.</li>
+      <li><strong>Privacy-First Configuration:</strong> IDFA collection, ad storage, ad user data, and ad personalization signals are disabled. We do not attach a user ID or personal identity to analytics events, and this data is <strong>not linked to your identity</strong> and <strong>not used to track you</strong> across other companies' apps or websites.</li>
+      <li><strong>Google Privacy Details:</strong> Processed in accordance with Google's Privacy Policy (<a class="ext-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>) and Firebase Privacy &amp; Security (<a class="ext-link" href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">firebase.google.com/support/privacy</a>).</li>
+    </ul>
+
+    <h2>5. Privacy-Preserving App Install Attribution (Meta SDK &amp; SKAdNetwork)</h2>
+    <p>
+      To measure whether our own app-install advertisements (for example, on Instagram or Facebook) are working, our iOS games include the <strong>Meta (Facebook) SDK</strong> configured strictly for privacy-preserving attribution via Apple's <strong>SKAdNetwork</strong>.
+    </p>
+    <ul>
+      <li><strong>What Is Collected:</strong> Anonymous app launch/install activation events, coarse location derived from network IP address, anonymous non-advertising device/SDK identifiers, and basic SDK crash or diagnostic telemetry for stability.</li>
+      <li><strong>No IDFA &amp; No Cross-App Tracking:</strong> Advertiser ID (IDFA) collection and advertiser tracking are explicitly disabled in our SDK configuration. We do not display an App Tracking Transparency (ATT) prompt because we do not track you across other companies' apps or websites, do not use Facebook Login, and do not link this data to your personal identity.</li>
+      <li><strong>Meta Privacy Details:</strong> Handled in accordance with Meta's Privacy Policy (<a class="ext-link" href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">facebook.com/privacy/policy</a>).</li>
+    </ul>
+
+    <h2>6. In-App Advertising on Android (Google AdMob)</h2>
+    <p>
+      To keep our Android releases free and accessible without paywalls, the Android versions of our games (including <strong>Stack Up Party</strong> on Android) display in-app advertisements powered by <strong>Google AdMob</strong>. Our iOS release of Stack Up Party does not include Google AdMob or third-party in-app ads.
+    </p>
+    <ul>
+      <li><strong>How It Works:</strong> On Android, Google AdMob may process technical device signals (such as device model, screen size, general region, and the Android Advertising ID, subject to your device settings) to deliver, cap, and measure advertisements reliably.</li>
       <li><strong>AdMob Privacy Details:</strong> Google handles ad delivery in accordance with Google's Privacy Policy at <a class="ext-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</li>
-      <li><strong>Ad Choices:</strong> Players can control or turn off personalized ads anytime in device settings (under Google Ads settings on Android, or App Tracking settings on iOS).</li>
+      <li><strong>Your Ad Controls:</strong> Android players can reset or opt out of personalized ads anytime in <strong>Settings → Google → Ads</strong> on their device.</li>
     </ul>
 
-    <h2>5. Local Game Saves (On Your Device Only)</h2>
+    <h2>7. Game Saves, iCloud Sync &amp; Apple Game Center</h2>
     <p>
-      Our games save your high scores, unlocked levels, and sound settings (SFX on/off) locally on your device hardware or browser storage.
+      Your high scores, unlocked levels, and settings (such as audio preferences) are stored locally on your device. On supported Apple devices, our games may also use Apple's native <strong>iCloud</strong> storage to sync your progress across your own devices and <strong>Apple Game Center</strong> for achievements.
     </p>
     <ul>
-      <li>This data never leaves your device and is never sent to our servers.</li>
-      <li>You can reset your progress anytime simply by clearing the game data or browser cache.</li>
+      <li>Local saves remain on your device and can be reset by clearing app data or reinstalling (if iCloud sync is disabled).</li>
+      <li>iCloud progress sync and Game Center achievements are managed directly by Apple under your Apple Account and Apple's Privacy Policy (<a class="ext-link" href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a>). Koggy Productions LLP does not copy or store your Apple Account or Game Center data on our own servers.</li>
     </ul>
 
-    <h2>6. Contact</h2>
+    <h2>8. Contact</h2>
     <p>
       If you have any questions or feedback regarding this Privacy Policy or our studio, please reach out to us at:
     </p>
