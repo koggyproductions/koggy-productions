@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stack Up Party! — Free 3D Stacking Game | Koggy Productions LLP</title>
+  <meta name="description" content="Download Stack Up Party! free on iOS and Android. A colorful 3D stacking game packed with delicious themes, combo streaks, and adorable rubber ducks to rescue." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://koggyproductions.org/games/stack-up-party/" />
+  <link rel="icon" type="image/png" href="../../media/web/brand/koggy-productions-logo.png" />
+
+  <!-- Open Graph (Facebook, Instagram, WhatsApp, Discord, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Koggy Productions LLP" />
+  <meta property="og:title" content="Stack Up Party! — Free on iOS &amp; Android" />
+  <meta property="og:description" content="Stack delicious 3D burgers, ramen bowls, sandwiches, and donuts, chain juicy combo streaks, and rescue adorable rubber ducks! Free on iOS &amp; Android." />
+  <meta property="og:url" content="https://koggyproductions.org/games/stack-up-party/" />
+  <meta property="og:image" content="https://koggyproductions.org/media/web/social/stack-up-party-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stack Up Party! 3D stacking mobile game screenshots" />
+
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@koggyproduction" />
+  <meta name="twitter:title" content="Stack Up Party! — Free on iOS &amp; Android" />
+  <meta name="twitter:description" content="A colorful 3D stacking game packed with delicious themes, combo streaks, and adorable rubber ducks to rescue. Free on iOS &amp; Android!" />
+  <meta name="twitter:image" content="https://koggyproductions.org/media/web/social/stack-up-party-og.jpg" />
+
+  <!-- Structured Data (VideoGame) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Stack Up Party!",
+    "description": "A colorful 3D stacking game packed with delicious creations, exciting level challenges, combo streaks, and adorable rubber ducks to rescue.",
+    "url": "https://koggyproductions.org/games/stack-up-party/",
+    "image": "https://koggyproductions.org/media/web/social/stack-up-party-og.jpg",
+    "genre": ["Casual", "Arcade", "Stacking"],
+    "gamePlatform": ["iOS", "Android"],
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "Game",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Koggy Productions LLP",
+      "url": "https://koggyproductions.org/"
+    },
+    "sameAs": [
+      "https://apps.apple.com/us/app/stack-up-party/id6839917818",
+      "https://play.google.com/store/apps/details?id=org.koggyproductions.StackUpParty&pcampaignid=web_share"
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100vh;
+      background-color: #060709;
+      background-image:
+        radial-gradient(circle at 50% 10%, #171d28 0%, #060709 65%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 38px 38px, 38px 38px;
+      background-attachment: fixed;
+      color: #ffffff;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 10px 20px;
+      background: rgba(6, 7, 9, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .top-bar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .studio-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-family: monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+    .studio-back:hover {
+      color: #ffd23f;
+    }
+    .studio-back img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+    }
+    .top-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+    }
+    .nav-cta {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffd23f;
+      color: #090b10;
+      text-decoration: none;
+      font-family: "Fredoka", ui-rounded, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .nav-cta:hover {
+      background: #ffe066;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 96px 20px 48px;
+    }
+
+    /* Hero Section */
+    .game-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 44px;
+      align-items: start;
+      padding: 16px 0 56px;
+    }
+    .game-hero::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 68% 28%, rgba(255, 196, 0, 0.11) 0%, rgba(244, 63, 94, 0.04) 36%, transparent 68%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .free-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 210, 63, 0.14);
+      border: 1px solid rgba(255, 210, 63, 0.48);
+      color: #ffe27a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .game-title {
+      font-family: "Fredoka", ui-rounded, "SF Pro Rounded", sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
+      line-height: 1.04;
+      margin-bottom: 16px;
+      background: linear-gradient(180deg, #fff6b7 0%, #ffd23f 55%, #ff9f1c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.85)) drop-shadow(0 0 26px rgba(255, 196, 0, 0.32));
+    }
+    .game-lead {
+      font-size: 1.04rem;
+      color: #e5e7eb;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+    .game-lead strong {
+      color: #ffd23f;
+    }
+
+    /* Store Buttons */
+    .store-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 490px;
+      margin-bottom: 26px;
+    }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .store-btn svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+    .store-btn-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      line-height: 1.1;
+    }
+    .store-btn-main {
+      display: block;
+      font-family: "Fredoka", ui-rounded, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .store-btn-ios {
+      background: #ffffff;
+      color: #090b10;
+      box-shadow: 4px 4px 0 rgba(255, 210, 63, 0.78);
+    }
+    .store-btn-ios:hover {
+      background: #fff3b0;
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(255, 210, 63, 0.9);
+    }
+    .store-btn-android {
+      background: #ffd23f;
+      color: #090b10;
+      box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.9);
+    }
+    .store-btn-android:hover {
+      background: #ffe066;
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(255, 255, 255, 0.9);
+    }
+    .store-row.android-first .store-btn-android {
+      order: -1;
+    }
+    @keyframes storeBtnWiggle {
+      0%   { transform: translateY(0) rotate(0deg) scale(1); }
+      15%  { transform: translateY(-6px) rotate(-4deg) scale(1.06); }
+      32%  { transform: translateY(-5px) rotate(4deg) scale(1.06); }
+      50%  { transform: translateY(-3px) rotate(-3deg) scale(1.04); }
+      68%  { transform: translateY(-2px) rotate(2.2deg) scale(1.02); }
+      84%  { transform: translateY(0) rotate(-1deg) scale(1); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    .store-btn.wiggle-once {
+      animation: storeBtnWiggle 0.85s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 540px;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 13px 14px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .feature-title {
+      font-family: "Fredoka", ui-rounded, sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffd23f;
+      margin-bottom: 3px;
+    }
+    .feature-text {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    /* Phone Showcase */
+    .hero-media {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .phone-stage {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(0, 0, 0, 0.72);
+      color: #ffffff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .nav-arrow:hover {
+      border-color: #ffd23f;
+      color: #ffd23f;
+      background: rgba(255, 210, 63, 0.14);
+    }
+    .phone-bezel {
+      width: 266px;
+      border-radius: 34px;
+      background: #000000;
+      padding: 8px;
+      box-shadow:
+        0 0 0 2px rgba(255, 210, 63, 0.55),
+        0 22px 54px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(255, 184, 0, 0.16);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0b0d12;
+    }
+    .phone-screen img,
+    .phone-screen video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .is-hidden {
+      display: none !important;
+    }
+    .clip-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 210, 63, 0.6);
+      color: #ffd23f;
+      font-family: monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f43f5e;
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .screen-caption {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .thumb-strip {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .thumb-btn {
+      position: relative;
+      width: 44px;
+      height: 58px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: #111318;
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .thumb-btn:hover {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: #ffd23f;
+      box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.4);
+      transform: translateY(-2px);
+    }
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffd23f;
+      font-size: 0.72rem;
+    }
+
+    /* Section Headings */
+    .content-section {
+      padding: 48px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #ffd23f;
+      margin-bottom: 8px;
+    }
+    .section-heading {
+      font-family: "Fredoka", ui-rounded, sans-serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: #9ca3af;
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    /* Screenshots Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .gallery-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d1016;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffd23f;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 9 / 17;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-label {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* About & Themes Two-Column */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .about-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .about-box p {
+      color: #d1d5db;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+    .about-box p:last-child {
+      margin-bottom: 0;
+    }
+    .theme-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .theme-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Bottom Download Banner */
+    .cta-banner {
+      margin-top: 12px;
+      padding: 36px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 210, 63, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 210, 63, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cta-banner .store-row {
+      margin-bottom: 0;
+      width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 7, 9, 0.82);
+      padding: 40px 20px 48px;
+      margin-top: 32px;
+    }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+    .footer-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .footer-pill:hover {
+      border-color: #ffd23f;
+      color: #ffd23f;
+      background: rgba(255, 210, 63, 0.08);
+    }
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      font-family: monospace;
+    }
+    .footer-legal a {
+      color: #cbd5e1;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .footer-legal a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(4, 5, 8, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 20px;
+      border: 2px solid rgba(255, 210, 63, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #090b10;
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      border-color: #ffd23f;
+      color: #ffd23f;
+    }
+
+    /* Toast */
+    .copy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translate(-50%, 16px);
+      z-index: 3000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 12, 16, 0.95);
+      border: 1px solid #ffd23f;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 820px) {
+      .game-hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-copy {
+        text-align: center;
+      }
+      .game-lead,
+      .store-row,
+      .features-grid {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .features-grid {
+        text-align: left;
+      }
+      .phone-bezel {
+        width: 240px;
+      }
+    }
+    @media (max-width: 520px) {
+      main {
+        padding-top: 104px;
+      }
+      .store-row,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .phone-bezel {
+        width: 224px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="../../" class="studio-back">
+        <img src="../../media/web/brand/koggy-productions-logo.png" alt="Koggy Productions LLP Logo" width="26" height="26" />
+        <span>← Koggy Productions</span>
+      </a>
+      <nav class="top-nav-right" aria-label="Game page navigation">
+        <a href="#screenshots" class="nav-link">Screenshots</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#download" class="nav-cta">Download Free</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="game-hero" aria-label="Stack Up Party! Overview">
+      <div class="hero-copy">
+        <div class="free-pill">
+          <span>🦆</span>
+          <span>Free on iOS &amp; Android</span>
+        </div>
+
+        <h1 class="game-title">Stack Up Party!</h1>
+
+        <p class="game-lead">
+          Get ready to stack, score, and party in <strong>Stack Up Party!</strong> — a colorful 3D stacking game packed with delicious creations, exciting challenges, and adorable rubber ducks!
+        </p>
+
+        <div class="store-row" data-store-row>
+          <a href="https://apps.apple.com/us/app/stack-up-party/id6839917818" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
+            <span>
+              <span class="store-btn-sub">Download Free on</span>
+              <span class="store-btn-main">App Store</span>
+            </span>
+          </a>
+
+          <a href="https://play.google.com/store/apps/details?id=org.koggyproductions.StackUpParty&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-android">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+            <span>
+              <span class="store-btn-sub">Get it Free on</span>
+              <span class="store-btn-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-title">🍔 Unique Stack Themes</div>
+            <div class="feature-text">Burgers, sandwiches, ramen, donuts &amp; more</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-title">🦆 Rescue Rubber Ducks</div>
+            <div class="feature-text">Save adorable ducks along your adventure</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-title">⚡ Timing &amp; Combos</div>
+            <div class="feature-text">Stack with precision to chain combo streaks</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-title">🏆 Levels &amp; Rewards</div>
+            <div class="feature-text">Complete objectives, earn coins &amp; progress</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="phone-stage">
+          <button type="button" class="nav-arrow" id="prevBtn" aria-label="Previous media">‹</button>
+          <div class="phone-bezel">
+            <div class="phone-screen">
+              <video id="heroVideo" muted loop playsinline autoplay preload="metadata" poster="../../media/web/videos/stack-up-party-noodle-gameplay-poster.jpg">
+                <source id="heroVideoSrc" src="../../media/web/videos/stack-up-party-noodle-gameplay.mp4" type="video/mp4" />
+              </video>
+              <img id="heroImg" class="is-hidden" src="../../media/web/screenshots/stack-up-party-sandwich-stack.jpg" alt="Stack Up Party gameplay screenshot" loading="lazy" />
+              <div id="clipBadge" class="clip-badge">
+                <span class="live-dot"></span>
+                <span>GAMEPLAY CLIP</span>
+              </div>
+              <div id="heroCaption" class="screen-caption">Ramen Bowl Stack</div>
+            </div>
+          </div>
+          <button type="button" class="nav-arrow" id="nextBtn" aria-label="Next media">›</button>
+        </div>
+        <div id="thumbStrip" class="thumb-strip" role="tablist" aria-label="Gameplay media selector"></div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section id="screenshots" class="content-section">
+      <span class="section-kicker">Explore Exciting Themes</span>
+      <h2 class="section-heading">Screenshots &amp; Stack Themes</h2>
+      <p class="section-sub">Each theme brings a fresh visual experience and its own level progression. Tap any screenshot to view it larger.</p>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- About the Game -->
+    <section id="about" class="content-section">
+      <span class="section-kicker">About Stack Up Party!</span>
+      <h2 class="section-heading">Master the Art of Stacking</h2>
+
+      <div class="about-grid">
+        <div class="about-box">
+          <p>
+            Put your timing and precision to the test as you stack falling ingredients and objects, build impressive towers, and create satisfying combos. Every successful stack brings you closer to completing your level and achieving a higher score.
+          </p>
+          <p>
+            There's more to stacking than building towers! Rescue cute rubber ducks along the way, collect coins, and enjoy playful surprises as you progress through challenging levels.
+          </p>
+          <p>
+            How high can you stack? How many ducks can you rescue? Can you master every theme?
+          </p>
+        </div>
+
+        <ul class="theme-list">
+          <li>🥪 Delicious sandwiches &amp; juicy burgers</li>
+          <li>🍩 Colorful donuts &amp; tasty buns</li>
+          <li>🍜 Ramen bowls &amp; fresh salads</li>
+          <li>🦆 Adorable rubber duck rescues</li>
+          <li>✨ Vibrant graphics &amp; combo streaks</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Final Download CTA -->
+    <section id="download" class="content-section">
+      <div class="cta-banner">
+        <span class="section-kicker">Play Free Today</span>
+        <h2 class="section-heading">Let the Stacking Party Begin!</h2>
+        <p class="section-sub">Download Stack Up Party! free on iOS and Android.</p>
+        <div class="store-row" data-store-row>
+          <a href="https://apps.apple.com/us/app/stack-up-party/id6839917818" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-ios">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1.01 2.96 1.08.08 2.16-.54 2.83-1.34z"/></svg>
+            <span>
+              <span class="store-btn-sub">Download Free on</span>
+              <span class="store-btn-main">App Store</span>
+            </span>
+          </a>
+
+          <a href="https://play.google.com/store/apps/details?id=org.koggyproductions.StackUpParty&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer" class="store-btn store-btn-android">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+            <span>
+              <span class="store-btn-sub">Get it Free on</span>
+              <span class="store-btn-main">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links-row">
+        <button type="button" id="copyEmailBtn" class="footer-pill" data-email="hello@koggyproductions.org">
+          ✉ hello@koggyproductions.org
+        </button>
+        <a href="https://www.instagram.com/koggyproductions/" target="_blank" rel="noopener noreferrer" class="footer-pill">
+          Instagram @koggyproductions
+        </a>
+        <a href="https://x.com/koggyproduction" target="_blank" rel="noopener noreferrer" class="footer-pill">
+          X @koggyproduction
+        </a>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 Koggy Productions LLP</span>
+        <a href="../../">Studio Home</a>
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close preview">×</button>
+      <img id="lightboxImg" src="" alt="Stack Up Party screenshot" />
+      <div id="lightboxCaption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Copy Toast -->
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
+    <span style="color:#ffd23f;font-weight:700;">✓</span>
+    <span>Copied to clipboard!</span>
+  </div>
+
+  <script>
+    // Put Google Play first on Android devices
+    if (/android/i.test(navigator.userAgent)) {
+      document.querySelectorAll("[data-store-row]").forEach((row) => {
+        row.classList.add("android-first");
+      });
+    }
+
+    const mediaItems = [
+      {
+        type: "video",
+        src: "../../media/web/videos/stack-up-party-noodle-gameplay.mp4",
+        poster: "../../media/web/videos/stack-up-party-noodle-gameplay-poster.jpg",
+        label: "Ramen Bowl Stack"
+      },
+      {
+        type: "video",
+        src: "../../media/web/videos/stack-up-party-prawn-burger-gameplay.mp4",
+        poster: "../../media/web/videos/stack-up-party-prawn-burger-gameplay-poster.jpg",
+        label: "Prawn Burger Stack"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-sandwich-stack.jpg",
+        label: "Club Sandwich • Combo x8"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-sushi-roll-stack.jpg",
+        label: "Sushi Roll • Duck Rescue"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-avocado-toast-stack.jpg",
+        label: "Avocado Toast • King Duck"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-hotdog-stack.jpg",
+        label: "Hotdog Stack • Combo x6"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-garlic-buns-stack.jpg",
+        label: "Garlic Buns Theme"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-cream-buns-stack.jpg",
+        label: "Cream Buns Theme"
+      },
+      {
+        type: "image",
+        src: "../../media/web/screenshots/stack-up-party-prawn-burger-stack.jpg",
+        label: "Prawn Burger • Golden Key"
+      }
+    ];
+
+    // Hero Phone Switcher
+    const videoEl = document.getElementById("heroVideo");
+    const videoSrcEl = document.getElementById("heroVideoSrc");
+    const imgEl = document.getElementById("heroImg");
+    const clipBadge = document.getElementById("clipBadge");
+    const captionEl = document.getElementById("heroCaption");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    let activeIdx = 0;
+    const thumbBtns = [];
+
+    mediaItems.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
+      btn.setAttribute("aria-label", item.label);
+      btn.title = item.label;
+      const thumbSrc = item.type === "video" ? item.poster : item.src;
+      btn.innerHTML = `<img src="${thumbSrc}" alt="${item.label}" loading="lazy" />` +
+        (item.type === "video" ? `<span class="thumb-play">▶</span>` : "");
+      btn.addEventListener("click", () => selectItem(idx));
+      thumbStrip.appendChild(btn);
+      thumbBtns.push(btn);
+    });
+
+    function selectItem(idx) {
+      activeIdx = (idx + mediaItems.length) % mediaItems.length;
+      const item = mediaItems[activeIdx];
+      captionEl.textContent = item.label;
+
+      if (item.type === "video") {
+        imgEl.classList.add("is-hidden");
+        videoEl.classList.remove("is-hidden");
+        clipBadge.classList.remove("is-hidden");
+        videoEl.poster = item.poster;
+        if (videoSrcEl.getAttribute("src") !== item.src) {
+          videoSrcEl.setAttribute("src", item.src);
+          videoEl.load();
+        }
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.pause();
+        videoEl.classList.add("is-hidden");
+        clipBadge.classList.add("is-hidden");
+        imgEl.src = item.src;
+        imgEl.alt = "Stack Up Party — " + item.label;
+        imgEl.classList.remove("is-hidden");
+      }
+
+      thumbBtns.forEach((btn, i) => {
+        const isActive = i === activeIdx;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+    }
+
+    prevBtn.addEventListener("click", () => selectItem(activeIdx - 1));
+    nextBtn.addEventListener("click", () => selectItem(activeIdx + 1));
+    selectItem(0);
+
+    // Screenshot Grid + Lightbox
+    const galleryGrid = document.getElementById("galleryGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    mediaItems.filter((m) => m.type === "image").forEach((item) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "gallery-card";
+      card.innerHTML = `<img src="${item.src}" alt="Stack Up Party — ${item.label}" loading="lazy" /><span class="gallery-label">${item.label}</span>`;
+      card.addEventListener("click", () => {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = "Stack Up Party — " + item.label;
+        lightboxCaption.textContent = item.label;
+        lightbox.classList.add("open");
+      });
+      galleryGrid.appendChild(card);
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Click-to-copy email toast
+    const copyBtn = document.getElementById("copyEmailBtn");
+    const toast = document.getElementById("copyToast");
+    let hideTimer = null;
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    copyBtn.addEventListener("click", () => {
+      const email = copyBtn.getAttribute("data-email") || "hello@koggyproductions.org";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+      toast.classList.add("show");
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    });
+
+    // Playful one-time wiggle when each download button first enters view
+    (function initStoreBtnWiggle() {
+      const buttons = document.querySelectorAll(".store-btn");
+      if (!buttons.length) return;
+
+      function triggerWiggle(btn, delayMs) {
+        setTimeout(() => {
+          btn.classList.remove("wiggle-once");
+          void btn.offsetWidth;
+          btn.classList.add("wiggle-once");
+          btn.addEventListener("animationend", () => btn.classList.remove("wiggle-once"), { once: true });
+        }, delayMs);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          let batchIdx = 0;
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              triggerWiggle(entry.target, 550 + batchIdx * 220);
+              batchIdx++;
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.45 });
+        buttons.forEach((btn) => io.observe(btn));
+      } else {
+        buttons.forEach((btn, i) => triggerWiggle(btn, 600 + i * 220));
+      }
+    })();
+  </script>
+</body>
+</html>
